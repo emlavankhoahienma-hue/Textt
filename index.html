@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0f">
+<title>VkhoaTrack</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <header>
+    <div class="logo">VanKhoa<span>Track</span></div>
+    <div class="header-right">
+      <div class="status-badge" id="statusBadge">
+        <div class="status-dot"></div>
+        <span id="statusText">Chờ</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+
+    <div class="map-section">
+      <div class="map-placeholder" id="mapPlaceholder">
+        <div class="map-grid"></div>
+        <p>Đang tải bản đồ...</p>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="map-overlay">
+        <div class="map-chip" id="coordChip" style="display:none">
+          📍 <strong id="coordText">--</strong>
+        </div>
+        <div class="map-chip" id="accuracyChip" style="display:none">
+          🎯 Accuracy: <strong id="accuracyText">--</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-panel">
+
+      <div class="speed-card">
+        <div class="speed-card-label">⚡ Tốc độ hiện tại</div>
+        <div class="speed-value-row">
+          <div class="speed-num" id="speedDisplay">0.0</div>
+          <div class="speed-unit">km/h</div>
+        </div>
+        <div class="speed-bar-track">
+          <div class="speed-bar-fill" id="speedBar"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-card-accent">
+          <span class="stat-icon">📏</span>
+          <div class="stat-label">Quãng đường</div>
+          <div class="stat-value" id="distM">0 m</div>
+          <div class="stat-sub" id="distKm">0.00 km</div>
+        </div>
+        <div class="stat-card stat-card-green">
+          <span class="stat-icon">🏆</span>
+          <div class="stat-label">Lifetime</div>
+          <div class="stat-value" id="lifetimeKm">0.00</div>
+          <div class="stat-sub">km tổng cộng</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⏱</span>
+          <div class="stat-label">Thời gian đi</div>
+          <div class="stat-value" id="elapsedTime">00:00:00</div>
+          <div class="stat-sub">hh:mm:ss</div>
+        </div>
+        <div class="stat-card stat-card-red">
+          <span class="stat-icon">🛣</span>
+          <div class="stat-label">Tốc độ TB</div>
+          <div class="stat-value" id="avgSpeed">0.0</div>
+          <div class="stat-sub">km/h trung bình</div>
+        </div>
+      </div>
+
+      <div class="time-row">
+        <div class="time-card">
+          <div class="stat-label">Bắt đầu</div>
+          <div class="stat-value" id="startTime">--:--</div>
+        </div>
+        <div class="time-card">
+          <div class="stat-label">Kết thúc</div>
+          <div class="stat-value" id="endTime">--:--</div>
+        </div>
+        <div class="time-card">
+          <div class="stat-label">Tổng buổi</div>
+          <div class="stat-value" id="totalTime">--</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-bar">
+      <div class="gps-notify" id="gpsNotify">
+        <span id="gpsNotifyText">Đang kết nối GPS...</span>
+      </div>
+      <div class="control-row">
+        <button class="btn-start start" id="mainBtn" onclick="toggleTracking()">
+          ▶ BẮT ĐẦU
+        </button>
+        <button class="btn-test" id="testBtn" onclick="toggleTestMode()">
+          🧪
+          <span>Test</span>
+        </button>
+      </div>
+      <button class="btn-reset" onclick="resetLifetime()">
+        ↺ Reset Lifetime km
+      </button>
+    </div>
+
+  </div>
+
+  <footer>VeloTrack &nbsp;·&nbsp; OpenStreetMap + Leaflet &nbsp;·&nbsp; Không cần API key &nbsp;·&nbsp; v2.0</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
